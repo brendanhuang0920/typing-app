@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrenType</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <h1>BrenType</h1>
+      <p class="subtitle">Type fast with Bren Bren</p>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="timeSelect">Time</label>
+        <select id="timeSelect">
+          <option value="30">30s</option>
+          <option value="60">60s</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="difficultySelect">Difficulty</label>
+        <select id="difficultySelect">
+          <option value="normal">Normal</option>
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-label">time</span>
+        <span class="stat-value"><span id="time">30</span>s</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">live wpm</span>
+        <span class="stat-value" id="liveWpm">0</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">accuracy</span>
+        <span class="stat-value"><span id="liveAccuracy">100</span>%</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-label">words typed</span>
+        <span class="stat-value" id="liveWordsTyped">0</span>
+      </div>
+    </div>
+
+    <div id="words" class="words-box"></div>
+
+    <div class="input-wrap">
+      <input
+        type="text"
+        id="input"
+        placeholder="click start, then begin typing..."
+        autocomplete="off"
+        disabled
+      />
+    </div>
+
+    <div class="buttons">
+      <button id="startBtn">Start</button>
+      <button id="restartBtn">Restart</button>
+    </div>
+
+    <div id="results" class="results hidden">
+      <h2>Results</h2>
+      <div class="results-grid">
+        <div class="result-item">
+          <span class="result-label">WPM</span>
+          <span class="result-value" id="wpm">0</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Accuracy</span>
+          <span class="result-value"><span id="accuracy">0</span>%</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Time Used</span>
+          <span class="result-value"><span id="timeUsed">0</span>s</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Mistakes</span>
+          <span class="result-value" id="mistakes">0</span>
+        </div>
+        <div class="result-item">
+          <span class="result-label">Words Typed</span>
+          <span class="result-value" id="finalWordsTyped">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="animalModal" class="modal hidden">
+    <div class="modal-card">
+      <img id="animalImage" class="animal-image" src="" alt="Animal result" />
+      <h2 id="animalTitle">You're a Wolf!</h2>
+      <p id="animalText" class="animal-text">Strong and fast typing.</p>
+
+      <div class="animal-stats">
+        <div class="animal-stat-box">
+          <span class="animal-stat-label">WPM</span>
+          <span id="modalWpm" class="animal-stat-value">0</span>
+        </div>
+        <div class="animal-stat-box">
+          <span class="animal-stat-label">Accuracy</span>
+          <span class="animal-stat-value"><span id="modalAccuracy">0</span>%</span>
+        </div>
+      </div>
+
+      <div class="modal-buttons">
+        <button id="closeModalBtn" class="secondary-btn">Close</button>
+        <button id="playAgainBtn" class="primary-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
